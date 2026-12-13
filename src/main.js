@@ -4,7 +4,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import gsap from "gsap"
-import { clipSpace } from 'three/tsl';
 
 const canvas = document.querySelector(".experience-canvas")
 const sizes = {
@@ -12,17 +11,30 @@ const sizes = {
   width: window.innerWidth
 }
 
+/**
+ * Importing the Modals
+ */
 const modals = {
   work:document.querySelector(".modal.work"),
   about:document.querySelector(".modal.about"),
   contact:document.querySelector(".modal.contact"),
 }
 
+/**
+ * Modal exit button
+ */
+let touchHappened = false
 document.querySelectorAll(".modal-exit-button").forEach((button) => {
-  button.addEventListener("click", (event) => {
+  button.addEventListener("touchend", (event) => {
+    touchHappened = true
     const modal = event.target.closest(".modal")
     hideModal(modal)
-  })
+  },{passive: false})
+  button.addEventListener("click", (event) => {
+    if(touchHappened) return
+    const modal = event.target.closest(".modal")
+    hideModal(modal)
+  },{passive: false})
 })
 
 const showModal = (modal) => {
@@ -133,16 +145,35 @@ const glassMaterial = new THREE.MeshPhysicalMaterial({
 const screenWallpaper = textureLoader.load('/textures/video/screen.webp')
 screenWallpaper.flipY = false
 
+/**
+ * Main Mousemove event listener for Raycaster
+ */
 window.addEventListener("mousemove", (event) => {
   // console.log(event)
-  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = - (event.clientY / window.innerHeight) * 2 + 1;
+  touchHappened = false
+  pointer.x = (event.clientX / window.innerWidth) * 2 - 1
+  pointer.y = - (event.clientY / window.innerHeight) * 2 + 1
 })
 
 /**
- * The On Click Event Listener
+ * Fix for Mobile Touch Events
  */
-window.addEventListener("click", (event) => {
+window.addEventListener("touchstart", (event) => {
+  event.preventDefault()
+  pointer.x = (event.touches[0].clientX / window.innerWidth) * 2 - 1
+  pointer.y = - (event.touches[0].clientY / window.innerHeight) * 2 + 1
+},
+{passive: false}
+)
+ 
+window.addEventListener("touchend", (event) => {
+  event.preventDefault()
+  handleRaycasterInteraction()
+},
+{passive: false}
+)
+ 
+function handleRaycasterInteraction(){
   if(currentIntersects.length > 0){
     const object = currentIntersects[0].object
     // console.log(object)
@@ -166,7 +197,12 @@ window.addEventListener("click", (event) => {
       showModal(modals.contact)
     }
   }
-})
+}
+
+/**
+ * The On Click Event Listener
+ */
+window.addEventListener("click", handleRaycasterInteraction)
 
 loader.load("models/Room_Portfolio.glb", (glb) => {
   
