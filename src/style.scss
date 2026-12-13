@@ -103,4 +103,40 @@
   background-color: vars.$base-light-green;
   font-size: 28px;
   cursor: pointer;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: rotate(90deg) scale(1.1);
+  }
+}
+
+.modal-content{
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+// Work Modal
+
+.work-project{
+  background-color: vars.$base-white;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.work-project-title {
+  font-family: 'Waloh', sans-serif;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.work-project-text {
+  font-size: 20px;
+  line-height:  1.4;
+}
+
+.work-project-skills {
+  font-size: 16px;
+  margin-top: 12px;
+  opacity: 0.7;
 }
