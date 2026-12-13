@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 
 .vercel
+
+# raw fonts downloads
+bakula-font/
+waloh-font/
+*.zip
