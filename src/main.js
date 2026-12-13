@@ -159,6 +159,7 @@ window.addEventListener("mousemove", (event) => {
  * Fix for Mobile Touch Events
  */
 window.addEventListener("touchstart", (event) => {
+  if(event.target.closest(".modal")) return
   event.preventDefault()
   pointer.x = (event.touches[0].clientX / window.innerWidth) * 2 - 1
   pointer.y = - (event.touches[0].clientY / window.innerHeight) * 2 + 1
@@ -167,6 +168,7 @@ window.addEventListener("touchstart", (event) => {
 )
  
 window.addEventListener("touchend", (event) => {
+  if(event.target.closest(".modal")) return
   event.preventDefault()
   handleRaycasterInteraction()
 },
@@ -202,7 +204,10 @@ function handleRaycasterInteraction(){
 /**
  * The On Click Event Listener
  */
-window.addEventListener("click", handleRaycasterInteraction)
+window.addEventListener("click", (event) => {
+  if(event.target.closest(".modal")) return
+  handleRaycasterInteraction()
+})
 
 loader.load("models/Room_Portfolio.glb", (glb) => {
   
