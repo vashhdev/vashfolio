@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import gsap from "gsap"
+import { tangentGeometry } from 'three/tsl';
 
 const canvas = document.querySelector(".experience-canvas")
 const sizes = {
@@ -97,6 +98,21 @@ const yAxisFans = []
 
 const raycasterObjects = []
 let currentIntersects = []
+
+// make them objects hover
+let hoveredObject = null
+
+const setHover = (object, isHovering) => {
+  const size = isHovering ? 1.2 : 1
+  gsap.to(object.scale, {
+    x: size,
+    y: size,
+    z: size,
+    duration: 0.3,
+    ease: "back.out(2)",
+    overwrite: true
+  })
+}
 
 const socialLinks = {
   GitHub : "https://github.com/vashhdev",
@@ -206,6 +222,7 @@ window.addEventListener("touchend", (event) => {
   if(event.target.closest(".modal, .overlay")) return
   event.preventDefault()
   handleRaycasterInteraction()
+  pointer.set(-2, -2)
 },
 {passive: false}
 )
@@ -361,34 +378,16 @@ const render = () => {
   // Calculate the Objects intersecting the ray
   currentIntersects = activeModal ? [] : raycaster.intersectObjects( raycasterObjects )
 
-  // Fixing the mouse pointer
-  if (currentIntersects.length > 0 && currentIntersects[0].object.name.includes("Pointer")) {
-  canvas.style.cursor = "pointer"
-  } else {
-  canvas.style.cursor = "default"
+  const hit = currentIntersects[0]?.object
+  const target = hit?.name.includes("Hover") ? hit : null
+
+  if(target !== hoveredObject){
+    if(hoveredObject) setHover(hoveredObject, false)
+    if(target) setHover(target, true)
+    hoveredObject = target
   }
 
-  for(let i = 0; i < currentIntersects.length; i++){
-    // Paint them red haha
-    // currentIntersects[i].object.material.color.set(0xff0000)
-  }
-
-  if(currentIntersects.length > 0){
-    const currentIntersectObject = currentIntersects[0].object
-
-    if(currentIntersectObject.name.includes("Pointer")){
-      // console.log("this is a pointer object")
-      // console.log(currentIntersectObject.name)
-      document.body.style.cursor = "pointer"
-      }else{
-        // console.log("this is a normal object")
-        document.body.style.cursor = "default"
-      }
-    }else{
-        // console.log("this is a normal object")
-        document.body.style.cursor = "default"
-      }
-    
+  canvas.style.cursor = hit?.name.includes("Pointer") ? "pointer" : "default" 
 
   renderer.render( scene, camera );
   window.requestAnimationFrame(render)
