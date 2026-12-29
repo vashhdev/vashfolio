@@ -134,13 +134,13 @@
   margin-bottom: 16px;
 }
 
-.work-project-title {
+.work-project-title, .about-heading{
   font-family: 'Waloh', sans-serif;
   font-size: 32px;
   margin-bottom: 8px;
 }
 
-.work-project-text {
+.work-project-text, .about-text, .about-list{
   font-size: 20px;
   line-height:  1.4;
 }
@@ -169,3 +169,51 @@
   }
 }
  
+
+// About Modal
+
+.about-image{
+  display: block;
+  width: 200px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid vars.$base-light-green;
+  box-shadow: 0px 4px 12px rgba($color: #000000, $alpha: 0.3);
+  margin: 0 auto 24px;
+}
+
+.about-heading{
+  margin-top: 24px;
+}
+
+.about-list{
+  list-style: "✧  ";
+  padding-left: 26px;
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  li::marker {
+    color: vars.$base-green;
+  }
+}
+
+.about-credits{
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: dotted vars.$base-green;
+  font-size: 16px;
+  line-height: 1.5;
+
+  h2{
+    font-family: "Waloh",  sans-serif;
+    font-size: 24px;
+  }
+
+  a{
+    color: inherit;
+  }
+}
