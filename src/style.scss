@@ -58,6 +58,16 @@
   }
 }
 
+// Overlay
+
+.overlay{
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  background-color: rgba($color: #000000, $alpha: 0.4);
+  backdrop-filter: blur(4px);
+}
 
 // Modals
 .modal{
@@ -114,8 +124,14 @@
   cursor: pointer;
   transition: transform 0.3s ease;
 
-  &:hover {
-    transform: rotate(90deg) scale(1.1);
+  // &:hover {
+  //   transform: rotate(90deg) scale(1.1);
+  // }
+
+  @media (hover: hover) {
+    &:hover{
+      transform:  rotate(90deg) scale(1.1);
+    }
   }
 }
 

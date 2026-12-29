@@ -37,26 +37,61 @@ document.querySelectorAll(".modal-exit-button").forEach((button) => {
   },{passive: false})
 })
 
+// Code from the Tutorial
+
+// const showModal = (modal) => {
+//   modal.style.display = "block"
+
+//   gsap.set(modal, {opacity: 0})
+//   gsap.to(modal, {
+//     opacity: 1,
+//     duration: 0.5,
+//   })
+// }
+ 
+// const hideModal = (modal) => {
+//   gsap.to(modal, {
+//     opacity: 0,
+//     duration: 0.5,
+//     onComplete: ()=>{
+//         modal.style.display = "none"
+//     }
+//   })
+// }
+ 
+// My code
+
+const overlay = document.querySelector(".overlay")
+let activeModal = null
+
 const showModal = (modal) => {
+  activeModal = modal
+  overlay.style.display = "block"
   modal.style.display = "block"
 
-  gsap.set(modal, {opacity: 0})
-  gsap.to(modal, {
-    opacity: 1,
-    duration: 0.5,
+  gsap.set([overlay,modal], {opacity: 0})
+  gsap.to([overlay,modal], {
+    opacity: 1, 
+    duration: 0.5
   })
 }
- 
-const hideModal = (modal) => {
-  gsap.to(modal, {
+
+const hideModal = (modal) =>{
+  activeModal = null
+  gsap.to([overlay, modal], {
     opacity: 0,
     duration: 0.5,
-    onComplete: ()=>{
-        modal.style.display = "none"
+    onComplete: () => {
+      overlay.style.display = "none"
+      modal.style.display = "none"
     }
   })
 }
- 
+
+overlay.addEventListener("click", () => {
+  if(activeModal) hideModal(activeModal)
+})
+
 const xAxisFans = []
 const yAxisFans = [] 
 
@@ -159,7 +194,7 @@ window.addEventListener("mousemove", (event) => {
  * Fix for Mobile Touch Events
  */
 window.addEventListener("touchstart", (event) => {
-  if(event.target.closest(".modal")) return
+  if(event.target.closest(".modal, .overlay")) return
   event.preventDefault()
   pointer.x = (event.touches[0].clientX / window.innerWidth) * 2 - 1
   pointer.y = - (event.touches[0].clientY / window.innerHeight) * 2 + 1
@@ -168,7 +203,7 @@ window.addEventListener("touchstart", (event) => {
 )
  
 window.addEventListener("touchend", (event) => {
-  if(event.target.closest(".modal")) return
+  if(event.target.closest(".modal, .overlay")) return
   event.preventDefault()
   handleRaycasterInteraction()
 },
@@ -205,7 +240,7 @@ function handleRaycasterInteraction(){
  * The On Click Event Listener
  */
 window.addEventListener("click", (event) => {
-  if(event.target.closest(".modal")) return
+  if(event.target.closest(".modal, .overlay")) return
   handleRaycasterInteraction()
 })
 
@@ -324,7 +359,7 @@ const render = () => {
   raycaster.setFromCamera( pointer, camera )
 
   // Calculate the Objects intersecting the ray
-  currentIntersects = raycaster.intersectObjects( raycasterObjects )
+  currentIntersects = activeModal ? [] : raycaster.intersectObjects( raycasterObjects )
 
   // Fixing the mouse pointer
   if (currentIntersects.length > 0 && currentIntersects[0].object.name.includes("Pointer")) {
@@ -334,7 +369,8 @@ const render = () => {
   }
 
   for(let i = 0; i < currentIntersects.length; i++){
-    currentIntersects[i].object.material.color.set(0xff0000)
+    // Paint them red haha
+    // currentIntersects[i].object.material.color.set(0xff0000)
   }
 
   if(currentIntersects.length > 0){
