@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import gsap from "gsap"
-import { tangentGeometry } from 'three/tsl';
+import { premultiplyAlpha, tangentGeometry } from 'three/tsl';
 
 const canvas = document.querySelector(".experience-canvas")
 const sizes = {
@@ -207,6 +207,18 @@ window.addEventListener("mousemove", (event) => {
 })
 
 /**
+ * Fix for unplanned dragging click opens links
+ */
+const pressStart = { x: 0 , y: 0 }
+
+window.addEventListener("pointerdown", (event) => {
+  pressStart.x = event.clientX
+  pressStart.y = event.clientY
+})
+
+const wasDrag = (x, y) => Math.hypot(x - pressStart.x, y - pressStart.y) > 8
+
+/**
  * Fix for Mobile Touch Events
  */
 window.addEventListener("touchstart", (event) => {
@@ -221,7 +233,8 @@ window.addEventListener("touchstart", (event) => {
 window.addEventListener("touchend", (event) => {
   if(event.target.closest(".modal, .overlay")) return
   event.preventDefault()
-  handleRaycasterInteraction()
+  const touch = event.changedTouches[0]
+  if(!wasDrag(touch.clientX, touch.clientY)) handleRaycasterInteraction()
   pointer.set(-2, -2)
 },
 {passive: false}
@@ -258,6 +271,7 @@ function handleRaycasterInteraction(){
  */
 window.addEventListener("click", (event) => {
   if(event.target.closest(".modal, .overlay")) return
+  if(wasDrag(event.clientX, event.clientY)) return
   handleRaycasterInteraction()
 })
 
