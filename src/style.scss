@@ -140,7 +140,7 @@
   margin-bottom: 8px;
 }
 
-.work-project-text, .about-text, .about-list{
+.work-project-text, .about-text, .about-list, .contact-text{
   font-size: 20px;
   line-height:  1.4;
 }
@@ -157,7 +157,7 @@
   margin-top: 16px;
 }
  
-.work-project-link{
+.work-project-link, .contact-link{
   padding: 8px 16px;
   border-radius: 999px;
   background-color: vars.$base-light-green;
@@ -216,4 +216,28 @@
   a{
     color: inherit;
   }
+}
+
+
+// Contact Modal
+
+.contact{
+  max-width: 480px;
+}
+
+.contact-text{
+  text-align: center;
+}
+
+.contact-links{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.contact-link{
+  padding: 12px 24px;
+  font-size: 20px;
 }
