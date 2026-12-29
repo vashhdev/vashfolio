@@ -1,0 +1,27 @@
+# TODO
+
+## Next
+- [ ] Loading screen
+- [ ] Tab title (still "room-portfolio")
+- [ ] Favicon (linked in index.html, file missing)
+- [ ] Crop my photo to a square, update width/height
+
+## Small
+- [ ] SVG icon for the X button
+- [ ] New font: re-tune title padding, try text-box: trim-both
+- [ ] Work cards: image left, text right on desktop
+- [ ] aspect-ratio + object-fit for screenshots of other shapes
+- [ ] Rounded custom scrollbar (::-webkit-scrollbar)
+- [ ] defaults.scss is empty: use it or delete it
+- [ ] Delete commented-out tutorial code
+
+## Bigger
+- [ ] Gather passion projects, then tabs: Projects / Experiments
+- [ ] Hover extras: tilt buttons, lift letters, hitboxes
+- [ ] Contact form (needs a form service or backend)
+- [ ] Robot arm model for experiments
+
+## Ideas
+- [ ] Day/night switch (night textures already in main.js)
+- [ ] Playable piano (keys already named in the model)
+- [ ] Check Bakula license: commercial use needs a donation
