@@ -4,7 +4,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import gsap from "gsap"
-import { premultiplyAlpha, tangentGeometry } from 'three/tsl';
 
 const canvas = document.querySelector(".experience-canvas")
 const sizes = {
@@ -123,6 +122,24 @@ const raycaster = new THREE.Raycaster()
 const pointer = new THREE.Vector2()
 
 /**
+ * Loading Screen
+ */
+const loadingScreen = document.querySelector(".loading-screen")
+const loadingFill = document.querySelector(".loading-bar-fill")
+
+THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => {
+  loadingFill.style.width = `${(loaded / total) * 100}%`
+}
+
+THREE.DefaultLoadingManager.onLoad = () => {
+  gsap.to(loadingScreen, {
+    opacity: 0,
+    duration: 0.8,
+    delay: 0.4,
+    onComplete: () => loadingScreen.remove()
+  })
+}
+/**
  * Loaders
  */
 const textureLoader = new THREE.TextureLoader()
@@ -176,10 +193,10 @@ Object.entries(textureMap).forEach(([key, paths]) => {
   dayTexture.colorSpace = THREE.SRGBColorSpace
   loadedTexture.day[key] = dayTexture
  
-  const nightTexture = textureLoader.load(paths.night)
-  nightTexture.flipY = false
-  nightTexture.colorSpace = THREE.SRGBColorSpace
-  loadedTexture.night[key] = nightTexture
+  // const nightTexture = textureLoader.load(paths.night)
+  // nightTexture.flipY = false
+  // nightTexture.colorSpace = THREE.SRGBColorSpace
+  // loadedTexture.night[key] = nightTexture
 })
 
 const glassMaterial = new THREE.MeshPhysicalMaterial({
@@ -222,7 +239,7 @@ const wasDrag = (x, y) => Math.hypot(x - pressStart.x, y - pressStart.y) > 8
  * Fix for Mobile Touch Events
  */
 window.addEventListener("touchstart", (event) => {
-  if(event.target.closest(".modal, .overlay")) return
+  if(event.target.closest(".modal, .overlay, .loading-screen")) return
   event.preventDefault()
   pointer.x = (event.touches[0].clientX / window.innerWidth) * 2 - 1
   pointer.y = - (event.touches[0].clientY / window.innerHeight) * 2 + 1
@@ -231,7 +248,7 @@ window.addEventListener("touchstart", (event) => {
 )
  
 window.addEventListener("touchend", (event) => {
-  if(event.target.closest(".modal, .overlay")) return
+  if(event.target.closest(".modal, .overlay, .loading-screen")) return
   event.preventDefault()
   const touch = event.changedTouches[0]
   if(!wasDrag(touch.clientX, touch.clientY)) handleRaycasterInteraction()
@@ -270,7 +287,7 @@ function handleRaycasterInteraction(){
  * The On Click Event Listener
  */
 window.addEventListener("click", (event) => {
-  if(event.target.closest(".modal, .overlay")) return
+  if(event.target.closest(".modal, .overlay, .loading-screen")) return
   if(wasDrag(event.clientX, event.clientY)) return
   handleRaycasterInteraction()
 })
