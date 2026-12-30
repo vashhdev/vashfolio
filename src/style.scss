@@ -151,21 +151,27 @@
   height: 48px;
   border: none;
   border-radius: 50%;
-  padding-top: 4px;
+  display: grid;
+  place-items: center;
+  color: inherit;
   background-color: vars.$base-light-green;
-  font-size: 28px;
   cursor: pointer;
   transition: transform 0.3s ease;
-
-  // &:hover {
-  //   transform: rotate(90deg) scale(1.1);
-  // }
 
   @media (hover: hover) {
     &:hover{
       transform:  rotate(90deg) scale(1.1);
     }
   }
+}
+
+.exit-icon{
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 
 .modal-content{

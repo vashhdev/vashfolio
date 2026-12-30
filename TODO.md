@@ -7,7 +7,7 @@
 - [ ] Crop my photo to a square, update width/height
 
 ## Small
-- [ ] SVG icon for the X button
+- [x] SVG icon for the X button
 - [ ] New font: re-tune title padding, try text-box: trim-both
 - [ ] Work cards: image left, text right on desktop
 - [ ] aspect-ratio + object-fit for screenshots of other shapes
