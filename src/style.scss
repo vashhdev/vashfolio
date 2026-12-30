@@ -188,6 +188,12 @@
   padding: 20px;
   border-radius: 16px;
   margin-bottom: 16px;
+
+  @media (min-width: 900px) {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
 }
 
 .work-project-image{
@@ -196,6 +202,19 @@
   height: auto;
   border-radius: 12px;
   margin-bottom: 16px;
+
+  @media (min-width: 900px) {
+    width: 40%;
+    margin-bottom: 0;
+  }
+}
+
+.work-project-info{
+  flex: 1;
+}
+
+.work{
+  max-width: 960px;
 }
 
 .work-project-title, .about-heading{

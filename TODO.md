@@ -9,7 +9,7 @@
 ## Small
 - [x] SVG icon for the X button
 - [ ] New font: re-tune title padding, try text-box: trim-both
-- [ ] Work cards: image left, text right on desktop
+- [x] Work cards: image left, text right on desktop
 - [ ] aspect-ratio + object-fit for screenshots of other shapes
 - [ ] Rounded custom scrollbar (::-webkit-scrollbar)
 - [ ] defaults.scss is empty: use it or delete it
