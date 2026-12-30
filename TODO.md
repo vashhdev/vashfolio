@@ -3,7 +3,7 @@
 ## Next
 - [x] Loading screen
 - [x] Tab title (still "room-portfolio")
-- [ ] Favicon (linked in index.html, file missing)
+- [x] Favicon (linked in index.html, file missing)
 - [ ] Crop my photo to a square, update width/height
 
 ## Small
