@@ -18,7 +18,7 @@
 
 ## Bigger
 - [ ] Gather passion projects, then tabs: Projects / Experiments
-- [ ] Hover extras: tilt buttons, lift letters, hitboxes
+- [x] Hover extras: tilt buttons, lift letters, hitboxes
 - [ ] Contact form (needs a form service or backend)
 - [ ] Robot arm model for experiments
 

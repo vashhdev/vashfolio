@@ -138,6 +138,20 @@ const setHover = (object, isHovering) => {
 
 }
 
+const makeHitbox = (object) => {
+  const box = new THREE.Box3().setFromObject(object)
+  const size = box.getSize(new THREE.Vector3())
+
+  const hitbox = new THREE.Mesh(new THREE.BoxGeometry( size.x, size.y * 1.5, size.z ))
+  box.getCenter(hitbox.position)
+  hitbox.visible = false
+
+  hitbox.name = object.name
+  hitbox.userData.target = object
+  scene.add(hitbox)
+  return hitbox
+}
+
 const socialLinks = {
   GitHub : "https://github.com/vashhdev",
   LinkedIn : "https://www.linkedin.com/in/vashisthapandya/",
@@ -322,7 +336,8 @@ loader.load("models/Room_Portfolio.glb", (glb) => {
   glb.scene.traverse(child => {
     if(child.isMesh){
       if(child.name.includes("Raycaster")){
-        raycasterObjects.push(child)
+        const moves = ["Name_Letter","Boba","_Button"].some(word => child.name.includes(word))
+        raycasterObjects.push(moves ? makeHitbox(child) : child)
         child.userData.startRotation = child.rotation.clone()
         child.userData.startPosition = child.position.clone()
         // console.log(child)
@@ -437,7 +452,7 @@ const render = () => {
   currentIntersects = activeModal ? [] : raycaster.intersectObjects( raycasterObjects )
 
   const hit = currentIntersects[0]?.object
-  const target = hit?.name.includes("Hover") ? hit : null
+  const target = hit?.name.includes("Hover") ? (hit.userData.target ?? hit) : null
 
   if(target !== hoveredObject){
     if(hoveredObject) setHover(hoveredObject, false)
