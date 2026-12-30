@@ -6,7 +6,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Bakula", Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body{
+  font-family: "Fredoka Variable", system-ui, sans-serif;
+  font-weight: 410;
 }
 
 
@@ -225,7 +229,7 @@
 
 .work-project-text, .about-text, .about-list, .contact-text{
   font-size: 20px;
-  line-height:  1.4;
+  line-height:  1.5;
 }
 
 .work-project-skills {

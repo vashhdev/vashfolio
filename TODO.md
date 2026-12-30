@@ -24,4 +24,4 @@
 ## Ideas
 - [ ] Day/night switch (night textures already in main.js)
 - [ ] Playable piano (keys already named in the model)
-- [ ] Check Bakula license: commercial use needs a donation
+- [x] Check Bakula license: commercial use needs a donation

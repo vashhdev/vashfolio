@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import '@fontsource-variable/fredoka'
 import './style.scss'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
