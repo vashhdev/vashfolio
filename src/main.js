@@ -126,6 +126,16 @@ const setHover = (object, isHovering) => {
     ease: 'back.out(2)',
     overwrite: true
   })
+  
+  const lift = isHovering && (object.name.includes("Name_Letter") || object.name.includes("Boba")) ? 0.15 : 0
+  gsap.to(object.position, {
+    y: object.userData.startPosition.y + lift,
+    duration: 0.3,
+    ease: 'back.out(2)',
+    overwrite: true
+  })
+
+
 }
 
 const socialLinks = {
@@ -314,6 +324,7 @@ loader.load("models/Room_Portfolio.glb", (glb) => {
       if(child.name.includes("Raycaster")){
         raycasterObjects.push(child)
         child.userData.startRotation = child.rotation.clone()
+        child.userData.startPosition = child.position.clone()
         // console.log(child)
       }
       
