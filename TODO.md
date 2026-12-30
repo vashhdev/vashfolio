@@ -5,6 +5,7 @@
 - [x] Tab title (still "room-portfolio")
 - [x] Favicon (linked in index.html, file missing)
 - [ ] Crop my photo to a square, update width/height
+- [ ] Fix my git link with my vashdev.pw, it is hosted on cloudflare, I messed something up
 
 ## Small
 - [x] SVG icon for the X button

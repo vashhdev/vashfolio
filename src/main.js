@@ -102,6 +102,12 @@ let currentIntersects = []
 // make them objects hover
 let hoveredObject = null
 
+const getTilt = (name) => {
+  if(name.includes("About_Button")) return -0.3
+  if(name.includes("_Button")) return 0.3
+  return 0
+}
+
 const setHover = (object, isHovering) => {
   const size = isHovering ? 1.2 : 1
   gsap.to(object.scale, {
@@ -110,6 +116,14 @@ const setHover = (object, isHovering) => {
     z: size,
     duration: 0.3,
     ease: "back.out(2)",
+    overwrite: true
+  })
+
+  const tilt = isHovering ? getTilt(object.name) : 0
+  gsap.to(object.rotation, {
+    x: object.userData.startRotation.x + tilt,
+    duration: 0.3,
+    ease: 'back.out(2)',
     overwrite: true
   })
 }
@@ -299,6 +313,7 @@ loader.load("models/Room_Portfolio.glb", (glb) => {
     if(child.isMesh){
       if(child.name.includes("Raycaster")){
         raycasterObjects.push(child)
+        child.userData.startRotation = child.rotation.clone()
         // console.log(child)
       }
       
