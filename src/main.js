@@ -38,30 +38,6 @@ document.querySelectorAll(".modal-exit-button").forEach((button) => {
   },{passive: false})
 })
 
-// Code from the Tutorial
-
-// const showModal = (modal) => {
-//   modal.style.display = "block"
-
-//   gsap.set(modal, {opacity: 0})
-//   gsap.to(modal, {
-//     opacity: 1,
-//     duration: 0.5,
-//   })
-// }
- 
-// const hideModal = (modal) => {
-//   gsap.to(modal, {
-//     opacity: 0,
-//     duration: 0.5,
-//     onComplete: ()=>{
-//         modal.style.display = "none"
-//     }
-//   })
-// }
- 
-// My code
-
 const overlay = document.querySelector(".overlay")
 let activeModal = null
 
@@ -256,7 +232,6 @@ screenWallpaper.flipY = false
  * Main Mousemove event listener for Raycaster
  */
 window.addEventListener("mousemove", (event) => {
-  // console.log(event)
   touchHappened = false
   pointer.x = (event.clientX / window.innerWidth) * 2 - 1
   pointer.y = - (event.clientY / window.innerHeight) * 2 + 1
@@ -299,14 +274,12 @@ window.addEventListener("touchend", (event) => {
 function handleRaycasterInteraction(){
   if(currentIntersects.length > 0){
     const object = currentIntersects[0].object
-    // console.log(object)
 
     Object.entries(socialLinks).forEach(([key, url]) => {
       if(object.name.includes(key)){
         const newWindow = window.open()
         newWindow.opener = null
         newWindow.location= url
-        // console.log(newWindow.location)
         newWindow.target = "_blank"
         newWindow.rel = "noopener noreferrer"
       }
@@ -340,7 +313,6 @@ loader.load("models/Room_Portfolio.glb", (glb) => {
         raycasterObjects.push(moves ? makeHitbox(child) : child)
         child.userData.startRotation = child.rotation.clone()
         child.userData.startPosition = child.position.clone()
-        // console.log(child)
       }
       
       if(child.name.includes("Water")){
@@ -352,9 +324,7 @@ loader.load("models/Room_Portfolio.glb", (glb) => {
         })
       }
       else if(child.name.includes("Glass")){  
-        // console.log(child)
         child.material = glassMaterial
-        // console.log(child.material)
       }
       else if(child.name.includes("Screen")){  
         child.material = new THREE.MeshBasicMaterial({
@@ -430,10 +400,6 @@ window.addEventListener("resize", () => {
 
 const render = () => {
   controls.update()
-
-  // console.log(camera.position)
-  // console.log('-----------------------------------------------------------')
-  // console.log(controls.target)
 
   // Animate Fans
   xAxisFans.forEach(fan => {

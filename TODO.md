@@ -5,7 +5,7 @@
 - [x] Tab title (still "room-portfolio")
 - [x] Favicon (linked in index.html, file missing)
 - [ ] Crop my photo to a square, update width/height
-- [ ] Fix my git link with my vashdev.pw, it is hosted on cloudflare, I messed something up
+- [x] Fix my git link with my vashdev.pw, it is hosted on cloudflare, I messed something up
 
 ## Small
 - [x] SVG icon for the X button
@@ -14,7 +14,7 @@
 - [ ] aspect-ratio + object-fit for screenshots of other shapes
 - [ ] Rounded custom scrollbar (::-webkit-scrollbar)
 - [ ] defaults.scss is empty: use it or delete it
-- [ ] Delete commented-out tutorial code
+- [x] Delete commented-out tutorial code
 
 ## Bigger
 - [ ] Gather passion projects, then tabs: Projects / Experiments
