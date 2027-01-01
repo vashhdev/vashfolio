@@ -72,6 +72,29 @@ body{
   backdrop-filter: blur(4px);
 }
 
+// Day/night button
+.theme-button{
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: vars.$base-black;
+  background-color: vars.$base-light-green;
+  cursor: pointer;
+}
+
+.theme-icon{
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
 // Modals
 .modal{
   position: absolute;

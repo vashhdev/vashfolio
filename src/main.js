@@ -202,16 +202,31 @@ const loadedTexture = {
   night: {}
 }
 
+const loadTexture = (path) => {
+  const texture = textureLoader.load(path)
+  texture.flipY = false
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.minFilter = THREE.LinearFilter
+  return texture
+}
+
+const roomMaterials = {}
+
 Object.entries(textureMap).forEach(([key, paths]) => {
-  const dayTexture = textureLoader.load(paths.day)
-  dayTexture.flipY = false
-  dayTexture.colorSpace = THREE.SRGBColorSpace
-  loadedTexture.day[key] = dayTexture
- 
-  // const nightTexture = textureLoader.load(paths.night)
-  // nightTexture.flipY = false
-  // nightTexture.colorSpace = THREE.SRGBColorSpace
-  // loadedTexture.night[key] = nightTexture
+  loadedTexture.day[key] = loadTexture(paths.day)
+  loadedTexture.night[key] = loadTexture(paths.night)
+  roomMaterials[key] = new THREE.MeshBasicMaterial({ map: loadedTexture.day[key] })
+})
+
+const themeButton = document.querySelector(".theme-button")
+let isNight = false
+
+themeButton.addEventListener("click", () => {
+  isNight = !isNight
+  const textures = isNight ? loadedTexture.night : loadedTexture.day
+  Object.keys(roomMaterials).forEach(key => {
+    roomMaterials[key].map = textures[key]
+  })
 })
 
 const glassMaterial = new THREE.MeshPhysicalMaterial({
@@ -253,7 +268,7 @@ const wasDrag = (x, y) => Math.hypot(x - pressStart.x, y - pressStart.y) > 8
  * Fix for Mobile Touch Events
  */
 window.addEventListener("touchstart", (event) => {
-  if(event.target.closest(".modal, .overlay, .loading-screen")) return
+  if(event.target.closest(".modal, .overlay, .loading-screen, .theme-button")) return
   event.preventDefault()
   pointer.x = (event.touches[0].clientX / window.innerWidth) * 2 - 1
   pointer.y = - (event.touches[0].clientY / window.innerHeight) * 2 + 1
@@ -334,11 +349,7 @@ loader.load("models/Room_Portfolio.glb", (glb) => {
       else {
       Object.keys(textureMap).forEach(key => {
         if(child.name.includes(key)){
-          const material = new THREE.MeshBasicMaterial({
-            map: loadedTexture.day[key],
-        })
-
-        child.material = material
+          child.material = roomMaterials[key]
 
         if(child.name.includes("Fan")){
           if(child.name.includes("Fan_2") || child.name.includes("Fan_4")){
@@ -347,10 +358,6 @@ loader.load("models/Room_Portfolio.glb", (glb) => {
           else{
             yAxisFans.push(child)
           }
-        }
-
-        if(child.material.map){
-          child.material.map.minFilter = THREE.LinearFilter;
         }
       }
       })
