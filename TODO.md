@@ -23,6 +23,6 @@
 - [ ] Robot arm model for experiments
 
 ## Ideas
-- [ ] Day/night switch (night textures already in main.js)
+- [x] Day/night switch (night textures already in main.js)
 - [ ] Playable piano (keys already named in the model)
 - [x] Check Bakula license: commercial use needs a donation

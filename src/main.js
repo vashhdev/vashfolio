@@ -210,12 +210,31 @@ const loadTexture = (path) => {
   return texture
 }
 
+// Adding the Fade effect
+const nightMix = { value: 0 }
+
+const addFade = (material, nightTexture) => {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.nightMap = { value: nightTexture}
+    shader.uniforms.nightMix = nightMix
+    shader.fragmentShader = `
+      uniform sampler2D nightMap;
+      uniform float nightMix;
+    ` + shader.fragmentShader.replace("#include <map_fragment>", `
+        vec4 dayColor = texture2D(map, vMapUv);
+        vec4 nightColor = texture2D(nightMap, vMapUv);
+        diffuseColor *= mix(dayColor, nightColor, nightMix);        
+      `)
+  }
+}
+
 const roomMaterials = {}
 
 Object.entries(textureMap).forEach(([key, paths]) => {
   loadedTexture.day[key] = loadTexture(paths.day)
   loadedTexture.night[key] = loadTexture(paths.night)
   roomMaterials[key] = new THREE.MeshBasicMaterial({ map: loadedTexture.day[key] })
+  addFade(roomMaterials[key], loadedTexture.night[key])
 })
 
 const themeButton = document.querySelector(".theme-button")
@@ -223,9 +242,11 @@ let isNight = false
 
 themeButton.addEventListener("click", () => {
   isNight = !isNight
-  const textures = isNight ? loadedTexture.night : loadedTexture.day
-  Object.keys(roomMaterials).forEach(key => {
-    roomMaterials[key].map = textures[key]
+  gsap.to(nightMix, {
+    value: isNight ? 1 : 0,
+    duration: 1.2,
+    ease: "power2.inOut",
+    overwrite: true
   })
 })
 
@@ -277,7 +298,7 @@ window.addEventListener("touchstart", (event) => {
 )
  
 window.addEventListener("touchend", (event) => {
-  if(event.target.closest(".modal, .overlay, .loading-screen")) return
+  if(event.target.closest(".modal, .overlay, .loading-screen, .theme-button")) return
   event.preventDefault()
   const touch = event.changedTouches[0]
   if(!wasDrag(touch.clientX, touch.clientY)) handleRaycasterInteraction()
@@ -314,7 +335,7 @@ function handleRaycasterInteraction(){
  * The On Click Event Listener
  */
 window.addEventListener("click", (event) => {
-  if(event.target.closest(".modal, .overlay, .loading-screen")) return
+  if(event.target.closest(".modal, .overlay, .loading-screen, .theme-button")) return
   if(wasDrag(event.clientX, event.clientY)) return
   handleRaycasterInteraction()
 })
